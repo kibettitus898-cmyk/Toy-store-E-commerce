@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maven Fuzzy Factory - RPS Optimization Strategy</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+.presentation-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 120px;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 48px 64px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s var(--ease-standard);
+    display: flex;
+    flex-direction: column;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide.prev {
+    transform: translateX(-100%);
+}
+
+.slide-header {
+    margin-bottom: 32px;
+}
+
+.slide-title {
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: 8px;
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.slide-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-normal);
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+}
+
+.hero-metric {
+    text-align: center;
+    padding: 32px;
+    background: var(--color-bg-1);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-card-border);
+}
+
+.hero-metric-label {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+    font-weight: var(--font-weight-medium);
+}
+
+.hero-metric-value {
+    font-size: 72px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.hero-metric-context {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.metric-card {
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    text-align: center;
+}
+
+.metric-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+    font-weight: var(--font-weight-medium);
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.metric-status {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.metric-status.positive {
+    color: var(--color-success);
+}
+
+.metric-status.warning {
+    color: var(--color-warning);
+}
+
+.metric-status.neutral {
+    color: var(--color-text-secondary);
+}
+
+.callout-box {
+    padding: 24px;
+    background: var(--color-bg-4);
+    border-left: 4px solid var(--color-error);
+    border-radius: var(--radius-base);
+    margin-top: 24px;
+}
+
+.callout-text {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.findings-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.finding-card {
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    display: flex;
+    gap: 16px;
+}
+
+.finding-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.finding-content {
+    flex: 1;
+}
+
+.finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.finding-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.finding-impact {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.finding-metric {
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    margin-bottom: 4px;
+    font-weight: var(--font-weight-medium);
+}
+
+.finding-detail {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.opportunities-section {
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+}
+
+.opportunity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opportunity-card {
+    padding: 16px 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.opportunity-card.priority-1 {
+    border-left: 4px solid var(--color-success);
+    background: var(--color-bg-3);
+}
+
+.opportunity-card.priority-2 {
+    border-left: 4px solid var(--color-primary);
+    background: var(--color-bg-1);
+}
+
+.opportunity-card.priority-3 {
+    border-left: 4px solid var(--color-warning);
+    background: var(--color-bg-2);
+}
+
+.opportunity-info {
+    flex: 1;
+}
+
+.opportunity-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.opportunity-feasibility {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.opportunity-impact {
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.total-opportunity {
+    padding: 24px;
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    border-radius: var(--radius-base);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.total-opportunity-label {
+    font-size: var(--font-size-base);
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.total-opportunity-value {
+    font-size: 36px;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 4px;
+}
+
+.total-opportunity-annual {
+    font-size: var(--font-size-lg);
+    opacity: 0.9;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.recommendation-card {
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+}
+
+.recommendation-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.recommendation-rank {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+}
+
+.recommendation-title {
+    flex: 1;
+}
+
+.recommendation-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.recommendation-action {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.recommendation-details {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-card-border-inner);
+}
+
+.recommendation-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.detail-value {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.detail-value.high {
+    color: var(--color-success);
+}
+
+.detail-value.medium {
+    color: var(--color-warning);
+}
+
+.business-case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.case-section {
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+}
+
+.case-section-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: var(--font-size-sm);
+}
+
+.case-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.case-metric:last-child {
+    margin-bottom: 0;
+}
+
+.case-metric-label {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+.case-metric-value {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+}
+
+.case-metric-value.highlight {
+    color: var(--color-primary);
+    font-size: 28px;
+}
+
+.risk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.risk-item {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    padding-left: 16px;
+    position: relative;
+}
+
+.risk-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--color-warning);
+    font-weight: var(--font-weight-bold);
+}
+
+.metrics-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.metric-compact {
+    padding: 12px;
+    background: var(--color-bg-1);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.metric-compact-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+}
+
+.metric-compact-value {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.next-steps {
+    padding: 20px;
+    background: var(--color-bg-3);
+    border-radius: var(--radius-base);
+    border-left: 4px solid var(--color-success);
+}
+
+.next-steps-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: var(--font-size-sm);
+}
+
+.next-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.next-step {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    padding-left: 20px;
+    position: relative;
+}
+
+.next-step::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-success);
+    font-weight: var(--font-weight-bold);
+}
+
+.navigation {
+    padding: 24px 64px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 120px;
+    box-sizing: border-box;
+}
+
+.nav-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-button {
+    padding: 10px 20px;
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    border: none;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    font-family: var(--font-family-base);
+}
+
+.nav-button:hover {
+    background: var(--color-primary-hover);
+}
+
+.nav-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.slide-indicator {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.slide-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-secondary);
+    transition: all var(--duration-fast) var(--ease-standard);
+    cursor: pointer;
+}
+
+.slide-dot.active {
+    background: var(--color-primary);
+    width: 28px;
+    border-radius: var(--radius-full);
+}
+
+.slide-counter {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 1024px) {
+    .slide {
+        padding: 32px 40px;
+    }
+    
+    .navigation {
+        padding: 20px 40px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .business-case-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .slide {
+        padding: 24px;
+    }
+    
+    .navigation {
+        padding: 16px 24px;
+    }
+    
+    .slide-title {
+        font-size: 24px;
+    }
+    
+    .hero-metric-value {
+        font-size: 48px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .recommendation-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-container">
+            <!-- Slide 1: Current State & The Problem -->
+            <div class="slide active" id="slide1">
+                <div class="slide-header">
+                    <h1 class="slide-title">Revenue per Session: Diagnosis of Business Challenge</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="hero-metric">
+                        <div class="hero-metric-label">Current Revenue per Session</div>
+                        <div class="hero-metric-value">$3.9</div>
+                        <div class="hero-metric-context">472,871 sessions analyzed | 32,313 orders | 3.9% conversion rate</div>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Sessions</div>
+                            <div class="metric-value">472,871</div>
+                            <div class="metric-status positive">✓</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">RPS</div>
+                            <div class="metric-value">$3.9</div>
+                            <div class="metric-status warning"></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Conversion</div>
+                            <div class="metric-value">6.8%</div>
+                            <div class="metric-status warning"></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">AOV</div>
+                            <div class="metric-value">$59.99</div>
+                            <div class="metric-status neutral"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Root Cause Analysis -->
+            <div class="slide" id="slide2">
+                <div class="slide-header">
+                    <h1 class="slide-title">Root Cause Analysis: Five Key Findings</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="findings-container">
+                        <div class="finding-card">
+                            <div class="finding-number">1</div>
+                            <div class="finding-content">
+                                <div class="finding-header">
+                                    <div class="finding-name">Mobile Friction</div>
+                                    <div class="finding-impact">+$7K/mo</div>
+                                </div>
+                                <div class="finding-metric">Mobile conv. 3.09% vs Desktop 8.50%</div>
+                                <div class="finding-detail">37% of traffic, largest conversion leakage • Mobile users face 63% higher friction</div>
+                            </div>
+                        </div>
+                        
+                        <div class="finding-card">
+                            <div class="finding-number">2</div>
+                            <div class="finding-content">
+                                <div class="finding-header">
+                                    <div class="finding-name">Cross-Sell Underperformance</div>
+                                    <div class="finding-impact">+$1.7K/mo</div>
+                                </div>
+                                <div class="finding-metric">Current 23.9% vs Achievable 28%</div>
+                                <div class="finding-detail">Top performers bundle effectively • Missing multi-product purchase opportunities</div>
+                            </div>
+                        </div>
+                        
+                        <div class="finding-card">
+                            <div class="finding-number">3</div>
+                            <div class="finding-content">
+                                <div class="finding-header">
+                                    <div class="finding-name">Refund Loss</div>
+                                    <div class="finding-impact">+$4.9K/mo</div>
+                                </div>
+                                <div class="finding-metric">Current 4.4% refund rate Achievable 3.2%</div>
+                                <div class="finding-detail">Birthday Panda: 6.04% refund rate (quality issue) • Quality issues eroding revenue</div>
+                            </div>
+                        </div>
+                        
+                        <div class="finding-card">
+                            <div class="finding-number">4</div>
+                            <div class="finding-content">
+                                <div class="finding-header">
+                                    <div class="finding-name">Channel Inefficiency</div>
+                                    <div class="finding-impact">+$5.6K/mo</div>
+                                </div>
+                                <div class="finding-metric">Current Bsearch 30% Gsearch 50%</div>
+                                <div class="finding-detail">Achievable Bsearch 40% Gsearch 40%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="finding-card">
+                            <div class="finding-number">5</div>
+                            <div class="finding-content">
+                                <div class="finding-header">
+                                    <div class="finding-name">Premium Opportunity</div>
+                                    <div class="finding-impact">+$4.2K/mo</div>
+                                </div>
+                                <div class="finding-metric">current $150 single price point</div>
+                                <div class="finding-detail">Achievable $199 premium variant</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Opportunity Sizing -->
+            <div class="slide" id="slide3">
+                <div class="slide-header">
+                    <h1 class="slide-title">Opportunity Sizing: Where to Focus</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="opportunities-section">
+                        <div class="section-label">High Impact + High Feasibility (Priority 1)</div>
+                        <div class="opportunity-list">
+                            <div class="opportunity-card priority-1">
+                                <div class="opportunity-info">
+                                    <div class="opportunity-name">Mobile Checkout Optimization</div>
+                                    <div class="opportunity-feasibility">Feasibility: High</div>
+                                </div>
+                                <div class="opportunity-impact">+$7K/mo</div>
+                            </div>
+                            <div class="opportunity-card priority-1">
+                                <div class="opportunity-info">
+                                    <div class="opportunity-name">Channel Budget Reallocation</div>
+                                    <div class="opportunity-feasibility">Feasibility: High</div>
+                                </div>
+                                <div class="opportunity-impact">+$5.6K/mo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="opportunities-section">
+                        <div class="section-label">High Impact + Medium Feasibility (Priority 2)</div>
+                        <div class="opportunity-list">
+                            <div class="opportunity-card priority-2">
+                                <div class="opportunity-info">
+                                    <div class="opportunity-name">Cross-Product Bundling</div>
+                                    <div class="opportunity-feasibility">Feasibility: High</div>
+                                </div>
+                                <div class="opportunity-impact">+$1.7K/mo</div>
+                            </div>
+                            <div class="opportunity-card priority-2">
+                                <div class="opportunity-info">
+                                    <div class="opportunity-name">Premium Pricing Test</div>
+                                    <div class="opportunity-feasibility">Feasibility: Medium</div>
+                                </div>
+                                <div class="opportunity-impact">+$4.2K/mo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="opportunities-section">
+                        <div class="section-label">Medium Impact + Medium Feasibility (Priority 3)</div>
+                        <div class="opportunity-list">
+                            <div class="opportunity-card priority-3">
+                                <div class="opportunity-info">
+                                    <div class="opportunity-name">Refund Prevention Program</div>
+                                    <div class="opportunity-feasibility">Feasibility: Medium</div>
+                                </div>
+                                <div class="opportunity-impact">+$4.9K/mo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="total-opportunity">
+                        <div class="total-opportunity-label">TOTAL OPPORTUNITY</div>
+                        <div class="total-opportunity-value">$24K monthly</div>
+                        <div class="total-opportunity-annual">$288K annually</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Strategic Recommendations -->
+            <div class="slide" id="slide4">
+                <div class="slide-header">
+                    <h1 class="slide-title">Strategic Recommendations: 5 Action Priorities</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="recommendations-list">
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <div class="recommendation-rank">1</div>
+                                <div class="recommendation-title">
+                                    <div class="recommendation-name">Mobile-First Checkout Redesign</div>
+                                    <div class="recommendation-action">Redesign mobile checkout, test 1-click purchasing</div>
+                                </div>
+                            </div>
+                            <div class="recommendation-details">
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Impact</div>
+                                    <div class="detail-value">+$7K/month</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Feasibility</div>
+                                    <div class="detail-value high">✓ High</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">Q1-Q2</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Effort</div>
+                                    <div class="detail-value">Medium</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <div class="recommendation-rank">2</div>
+                                <div class="recommendation-title">
+                                    <div class="recommendation-name">Channel Budget Optimization</div>
+                                    <div class="recommendation-action">Reallocate 15% budget from Gsearch to Bsearch</div>
+                                </div>
+                            </div>
+                            <div class="recommendation-details">
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Impact</div>
+                                    <div class="detail-value">+$5.6K/month</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Feasibility</div>
+                                    <div class="detail-value high">✓ High</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">Q1</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Effort</div>
+                                    <div class="detail-value">Low</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <div class="recommendation-rank">3</div>
+                                <div class="recommendation-title">
+                                    <div class="recommendation-name">Strategic Bundling Program</div>
+                                    <div class="recommendation-action">Launch targeted bundles, incentivize add-ons</div>
+                                </div>
+                            </div>
+                            <div class="recommendation-details">
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Impact</div>
+                                    <div class="detail-value">+$1.7K/month</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Feasibility</div>
+                                    <div class="detail-value high">✓ High</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">Q2-Q3</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Effort</div>
+                                    <div class="detail-value">Medium</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <div class="recommendation-rank">4</div>
+                                <div class="recommendation-title">
+                                    <div class="recommendation-name">Quality Assurance Initiative</div>
+                                    <div class="recommendation-action">Investigate high-refund products, improve QC</div>
+                                </div>
+                            </div>
+                            <div class="recommendation-details">
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Impact</div>
+                                    <div class="detail-value">+$4.9K/month</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Feasibility</div>
+                                    <div class="detail-value medium">⚠ Medium</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">Q1-Q2</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Effort</div>
+                                    <div class="detail-value">Medium</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <div class="recommendation-rank">5</div>
+                                <div class="recommendation-title">
+                                    <div class="recommendation-name">Premium Product Launch</div>
+                                    <div class="recommendation-action">A/B test premium Mr. Fuzzy at $199</div>
+                                </div>
+                            </div>
+                            <div class="recommendation-details">
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Impact</div>
+                                    <div class="detail-value">+$4.2K/month</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Feasibility</div>
+                                    <div class="detail-value medium">⚠ Medium</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">Q3</div>
+                                </div>
+                                <div class="recommendation-detail">
+                                    <div class="detail-label">Effort</div>
+                                    <div class="detail-value">Medium</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Business Case & Expected Impact -->
+            <div class="slide" id="slide5">
+                <div class="slide-header">
+                    <h1 class="slide-title">Business Case: Implementation Plan &amp; ROI</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="business-case-grid">
+                        <div class="case-section">
+                            <div class="case-section-title">Revenue Impact</div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Monthly Impact (All initiatives)</div>
+                                <div class="case-metric-value highlight">+$24K</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Annual Revenue Lift</div>
+                                <div class="case-metric-value highlight">+$288K</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Conservative Scenario (75%)</div>
+                                <div class="case-metric-value">+$224K</div>
+                            </div>
+                        </div>
+                        
+                        <div class="case-section">
+                            <div class="case-section-title">Implementation Investment</div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Estimated Total Cost</div>
+                                <div class="case-metric-value">$45K</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Payoff Timeline</div>
+                                <div class="case-metric-value">2 months</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Net Year 1 Benefit</div>
+                                <div class="case-metric-value highlight">$254K</div>
+                            </div>
+                        </div>
+                        
+                        <div class="case-section">
+                            <div class="case-section-title">Expected ROI</div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">ROI</div>
+                                <div class="case-metric-value highlight">565%</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Break-even</div>
+                                <div class="case-metric-value">Q2 (6 months)</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-label">Success Probability</div>
+                                <div class="case-metric-value">75%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="case-section">
+                            <div class="case-section-title">Risk Factors & Mitigation</div>
+                            <div class="risk-list">
+                                <div class="risk-item">Seasonality may affect Q4 → Test in stable months first</div>
+                                <div class="risk-item">Competitive response → Build sustainability through quality</div>
+                                <div class="risk-item">Implementation delays → Start immediately with clear ownership</div>
+                                <div class="risk-item">Customer adoption ramp → Use phased rollout approach</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-section">
+                        <div class="case-section-title">Success Metrics (Tracking Dashboard)</div>
+                        <div class="metrics-grid-compact">
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Mobile Conv. Rate</div>
+                                <div class="metric-compact-value">2.5%</div>
+                            </div>
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Cross-sell Rate</div>
+                                <div class="metric-compact-value">28%</div>
+                            </div>
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Refund Rate</div>
+                                <div class="metric-compact-value">3.2%</div>
+                            </div>
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Bsearch Budget %</div>
+                                <div class="metric-compact-value">40%</div>
+                            </div>
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Premium SKU Adoption</div>
+                                <div class="metric-compact-value">5%</div>
+                            </div>
+                            <div class="metric-compact">
+                                <div class="metric-compact-label">Overall RPS</div>
+                                <div class="metric-compact-value">$4.50+</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <div class="next-steps-title">Next Steps</div>
+                        <div class="next-steps-list">
+                            <div class="next-step">Approve initiative roadmap and resource allocation</div>
+                            <div class="next-step">Launch Q1 quick wins (channels, mobile optimization)</div>
+                            <div class="next-step">Establish tracking dashboard for success metrics</div>
+                            <div class="next-step">Monthly review of progress against targets</div>
+                            <div class="next-step">Quarterly business case updates with actual results</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-controls">
+                <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+                <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+            </div>
+            <div class="slide-indicator">
+                <span class="slide-dot active" onclick="goToSlide(0)"></span>
+                <span class="slide-dot" onclick="goToSlide(1)"></span>
+                <span class="slide-dot" onclick="goToSlide(2)"></span>
+                <span class="slide-dot" onclick="goToSlide(3)"></span>
+                <span class="slide-dot" onclick="goToSlide(4)"></span>
+            </div>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / 5
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const totalSlides = 5;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('currentSlide');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                } else if (index < currentSlideIndex) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlideIndex);
+            });
+
+            slideCounter.textContent = currentSlideIndex + 1;
+            prevBtn.disabled = currentSlideIndex === 0;
+            nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlideIndex = index;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
